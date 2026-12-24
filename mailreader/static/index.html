@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="key" content="{{key}}">
+<title>Mail reader</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/static/icon.svg" alt="" width="26" height="26"><span>Mail reader</span></div>
+  <nav aria-label="Sections">
+    <button data-page="home" aria-current="page">Home</button>
+    <button data-page="applications">Applications</button>
+    <button data-page="mail">Mail</button>
+    <button data-page="settings">Settings</button>
+  </nav>
+  <div class="top-end">
+    <select id="account" aria-label="Mailbox" hidden></select>
+    <span id="last-checked" class="muted"></span>
+    <button id="check" class="primary">Check mail</button>
+  </div>
+</header>
+
+<p id="stopped" class="banner bad" role="alert" hidden></p>
+<div id="notify-problem" class="banner" role="status" hidden><span></span> <a href="ms-settings:notifications">Open Windows settings</a></div>
+<p id="demo-note" class="banner" hidden>Practice mailbox. Every person, company and email here is made up.</p>
+
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <div>
+        <h1 id="sentence" class="sentence"></h1>
+        <div id="time" class="spare"><span>Got a few minutes? Go through what needs you:</span><div id="minutes" class="minutes"></div></div>
+      </div>
+      <div class="dial">
+        <svg id="ring" viewBox="0 0 320 320" role="img"></svg>
+        <div class="dial-mid"><b id="ring-number"></b><span id="ring-label" class="muted"></span></div>
+      </div>
+    </div>
+    <section aria-labelledby="dates-title">
+      <h2 id="dates-title">Tests and dates</h2>
+      <ul id="dates" class="dates"></ul>
+      <p id="no-dates" class="muted" hidden></p>
+      <button id="dates-more" class="link" hidden></button>
+    </section>
+    <section class="board" aria-label="Categories">
+      <div id="cats" class="cats" role="group" aria-label="Category"></div>
+      <div class="lines-part">
+        <div class="lines-head"><h2 id="cat-name"></h2><p id="cat-line" class="muted"></p><button id="cat-clear" hidden></button></div>
+        <ul id="lines" class="lines"></ul>
+        <button id="lines-more" class="link" hidden></button>
+      </div>
+    </section>
+    <article class="card always">
+      <div>
+        <h2>Your IDs</h2>
+        <p class="muted">Candidate, registration or roll numbers. An email with one of them goes to the top and you get a Windows notification.</p>
+        <form id="id-form" class="inline"><input id="own-id" aria-label="New ID" placeholder="Type an ID" maxlength="60" autocomplete="off" spellcheck="false"><button class="primary">Add</button></form>
+        <p id="id-error" class="error" role="alert"></p>
+        <div id="ids" class="words"></div>
+      </div>
+      <div>
+        <h2>Alert me about</h2>
+        <p class="muted">Words that matter to you, treated the same way. <span id="forms-note"></span></p>
+        <form id="keyword-form" class="inline"><input id="keyword" aria-label="New keyword" placeholder="Type a word or phrase" maxlength="100" autocomplete="off"><button class="primary">Add</button></form>
+        <p id="keyword-error" class="error" role="alert"></p>
+        <div id="keywords" class="words"></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="applications" class="page" hidden>
+    <h1 id="apps-sentence" class="sentence"></h1>
+    <p id="apps-note" class="muted" role="status"></p>
+    <div class="lines-part">
+      <div class="lines-head"><h2 id="apps-name"></h2><button id="apps-all" class="link" hidden>Show all</button></div>
+      <ul id="apps-list" class="lines"></ul>
+    </div>
+    <article class="card always">
+      <div>
+        <h2>Add one yourself</h2>
+        <p class="muted">For places that never sent a confirmation. An answer is put with it when it arrives.</p>
+        <form id="app-form" autocomplete="off">
+          <div class="fields">
+            <label>Company or college <input id="app-company" maxlength="80" required></label>
+            <label>Job or course <input id="app-role" maxlength="80"></label>
+            <label>Applied on <input id="app-date" type="date" required></label>
+          </div>
+          <p id="app-error" class="error" role="alert"></p>
+          <button class="primary">Add</button>
+        </form>
+      </div>
+      <div>
+        <h2>How this list is made</h2>
+        <p class="muted">An application is added when a confirmation arrives. Answers are matched by company and job, even when they come from another address. The AI on this computer reads the unclear ones, so check a result before you act on it.</p>
+        <label class="check"><input id="sent" type="checkbox"> Also look in my sent mail for applications</label>
+        <p class="muted">For applications you email yourself. Only the company, the job and the date are kept from sent mail.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="focus" class="page" hidden>
+    <h1 class="sr">One email at a time</h1>
+    <div class="focus-top">
+      <svg id="focus-dial" viewBox="0 0 320 320" aria-hidden="true"></svg>
+      <div><b id="focus-time" role="timer"></b><div id="focus-place" class="muted"></div></div>
+      <div class="top-end"><button id="listen" aria-pressed="false" hidden>Read aloud</button><button id="stop">Stop</button></div>
+    </div>
+    <article id="focus-card" class="focus-card"></article>
+    <div id="focus-actions" class="focus-actions"></div>
+  </section>
+
+  <section id="mail" class="page" hidden>
+    <h1 class="sr">Mail</h1>
+    <div class="mail-tools">
+      <input id="search" type="search" placeholder="Search sender, subject or text" aria-label="Search mail">
+      <div id="views" class="chips" role="group" aria-label="Show"></div>
+      <select id="group" aria-label="Group"></select>
+    </div>
+    <div class="mail-panes">
+      <div class="list-pane"><p id="list-count" class="muted" aria-live="polite"></p><ul id="list"></ul><button id="more" hidden>Show more</button></div>
+      <article id="reader" class="card reader" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section id="settings" class="page" hidden>
+    <h1>Settings</h1>
+    <article class="card">
+      <h2>Mailboxes</h2>
+      <div id="accounts"></div>
+      <form id="add-account" autocomplete="off">
+        <h3 id="add-title">Connect a mailbox</h3>
+        <div class="fields">
+          <label>Email address <input id="acc-email" type="email" required autocomplete="off" spellcheck="false"></label>
+          <label>Provider <select id="acc-provider"></select></label>
+          <label id="acc-host-row" hidden>IMAP server <input id="acc-host" placeholder="imap.example.com" spellcheck="false"></label>
+          <label>App password <input id="acc-password" type="password" required autocomplete="new-password"></label>
+        </div>
+        <p id="acc-help" class="muted"></p>
+        <p class="muted">Use an app password, not your normal password. It is kept in Windows Credential Manager on this computer.</p>
+        <p id="acc-error" class="error" role="alert"></p>
+        <button class="primary">Connect read-only</button>
+      </form>
+    </article>
+    <div class="two">
+      <article class="card">
+        <h2>Alerts</h2>
+        <label class="stack">Besides your IDs and keywords, tell me about new emails with
+          <select id="files"><option value="forms">A form (attached or linked)</option><option value="files">Any attached file, or a form</option><option value="off">Nothing else</option></select>
+        </label>
+        <label class="check"><input id="tests" type="checkbox"> Tell me about new tests and assessments</label>
+        <label class="check"><input id="apps" type="checkbox"> Tell me about answers to my applications, such as an interview, a yes or a no</label>
+        <label class="check"><input id="remind" type="checkbox"> Remind me of tests, interviews and other dates, the evening before and on the day</label>
+        <label class="check"><input id="notify" type="checkbox"> Show Windows notifications</label>
+        <p class="muted">They show the sender and subject, also on the lock screen if Windows allows that.</p>
+        <button id="notify-test">Send a test notification</button>
+      </article>
+      <article class="card">
+        <h2>Checking and summaries</h2>
+        <label class="stack">Check for new mail
+          <select id="check-minutes"><option value="2">Every 2 minutes</option><option value="5">Every 5 minutes</option><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option><option value="60">Every hour</option><option value="0">Only when I click Check mail</option></select>
+        </label>
+        <label class="check"><input id="ai-on" type="checkbox"> Summarise emails with AI on this computer</label>
+        <label class="stack">AI model <select id="ai-model"></select></label>
+        <p id="ai-note" class="muted"></p>
+      </article>
+    </div>
+    <article class="card">
+      <h2>Running on this computer</h2>
+      <label id="startup-row" class="check"><input id="startup" type="checkbox"> Start by itself when I sign in to Windows</label>
+      <p class="muted">It runs without a window. Mail is checked and reminders come only while it's running. Bookmark this page to come back to it.</p>
+      <button id="quit">Stop the mail reader</button>
+    </article>
+    <details class="card">
+      <summary>Blocked senders and sorting rules</summary>
+      <div class="two first">
+        <div>
+          <h3>Blocked senders</h3>
+          <p class="muted">Their mail is skipped and never stored here. Good for banks. Use @bank.example for a whole domain.</p>
+          <form id="block-form" class="inline"><input id="block-addr" aria-label="Address to block" placeholder="name@example.com" spellcheck="false"><button>Block</button></form>
+          <p id="block-error" class="error" role="alert"></p>
+          <div id="blocked"></div>
+        </div>
+        <div>
+          <h3>Sorting rules</h3>
+          <p class="muted">Made when you change an email's group and choose "Always".</p>
+          <div id="rules"></div>
+        </div>
+      </div>
+    </details>
+    <details class="card">
+      <summary>Emails stored on this computer</summary>
+      <p id="storage-note" class="muted"></p>
+      <button id="wipe" class="danger">Delete all stored emails</button>
+    </details>
+    <details class="card" id="history">
+      <summary>Check history</summary>
+      <ol id="stages" class="stages" aria-label="What the last check did"></ol>
+      <div id="runs"></div>
+    </details>
+  </section>
+</main>
+
+<div id="toast" role="status" hidden></div>
+<dialog id="ask"><p id="ask-text"></p><div class="row-end"><button value="no" id="ask-no">Cancel</button><button value="yes" id="ask-yes" class="danger">Yes</button></div></dialog>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
