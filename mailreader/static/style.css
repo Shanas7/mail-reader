@@ -80,9 +80,10 @@ main { max-width: 1240px; margin: 0 auto; padding: 18px 24px 56px; }
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--tone); }
 .slab { width: 4px; border-radius: 2px; align-self: stretch; flex: none; background: var(--tone); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 48px; align-items: center; padding: 26px 0 34px; }
-.sentence { font-size: clamp(27px, 3.5vw, 42px); line-height: 1.38; font-weight: 600; letter-spacing: -.022em; margin: 0; text-wrap: pretty; }
+.sentence { font-size: clamp(25px, 3.5vw, 42px); line-height: 1.38; font-weight: 600; letter-spacing: -.022em; margin: 0; text-wrap: pretty; }
 .phrase { font: inherit; letter-spacing: inherit; color: inherit; display: inline; text-align: left; border: 0; border-radius: 4px; padding: 0 2px; background: none;
   text-decoration: underline; text-decoration-color: var(--tone); text-decoration-thickness: .16em; text-underline-offset: .17em; text-decoration-skip-ink: none; }
+.keep { white-space: nowrap; } .keep .phrase { white-space: normal; }
 .phrase:hover { background: color-mix(in srgb, var(--tone) 18%, transparent); }
 .spare { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; color: var(--ink-2); font-size: 15px; }
 .minutes { display: flex; flex-wrap: wrap; gap: 8px; }

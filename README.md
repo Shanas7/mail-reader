@@ -4,6 +4,13 @@ Your inbox in one sentence: *"You have **3 tests**, **6 questions to answer** an
 
 It runs on your own computer. It reads one or more inboxes, hides one-time codes, sorts every email into a category and writes one line about it. When an email brings a test or assessment date, or has your candidate ID in it, you get a Windows notification, and a reminder before the day. It also keeps a list of the jobs and courses you applied for, and tells you when one accepts you, rejects you or replies. It never sends, deletes, moves or marks anything in your mailbox.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.png">
+  <img alt="Home page of the practice version: the inbox in one sentence with 7 answers to applications, 3 tests, 6 questions, 3 bills and 5 dates, a ring that says 24 of 40 emails need you, cards with the next dates, and one line per email" src="docs/home.png">
+</picture>
+
+The pictures show the practice version. Every person, company and email in them is made up.
+
 ## Try it with made-up emails
 
 Run these in the `mail-reader` folder. The first two are needed only once.
@@ -69,6 +76,11 @@ Tests and assessments, Needs reply, Meeting, Job, Bill, Newsletter and Other. Ea
 ## Your applications
 
 The **Applications** page lists every job, internship, course or scholarship you applied for, with what happened: Applied, Replied, Next round, Accepted or Rejected. Click **More** to see each email that led to it, with the sentence that says so.
+
+<p>
+  <img alt="Applications page: 1 accepted, 2 next round, 1 replied, 2 rejected, and the opened application at Nimbus Labs with the dates it was sent and rejected and the sentence that says so" src="docs/applications.png" width="68%">&nbsp;
+  <img alt="The Home page on a narrow screen, in dark mode" src="docs/mobile.png" width="23.5%">
+</p>
 
 - **It fills itself.** An application is added when a confirmation arrives. If a place never confirms, its first answer adds it, or you add it yourself.
 - **Answers often come from another address**, so the address isn't needed. An email is matched by its thread, then by the company's name and address, then by the job. If more than one application fits, the AI chooses from that list or says none of them.

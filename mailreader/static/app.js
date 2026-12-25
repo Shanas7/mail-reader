@@ -162,16 +162,21 @@ function pick(show) {
   if (matchMedia("(max-width: 900px)").matches || $("cat-name").getBoundingClientRect().top > innerHeight - 120) $("cat-name").scrollIntoView({ block: "center" });
 }
 
+// "a, b and c." with each comma and the full stop kept on the same line as the phrase before it.
+const listOut = (parts) => parts.flatMap((part, i) => {
+  const left = parts.length - 1 - i;
+  return left === 1 ? [part, " and "] : [el("span", { class: "keep" }, part, left ? "," : "."), left ? " " : ""];
+});
+
 function drawSentence() {
   const { mails, recent, days } = home.data, need = chosen("need"), rest = mails.length - need.length;
   const phrase = (show, tone, text) => el("button", { class: `phrase ${colour(tone)}`, onclick: () => pick(show) }, text);
   const parts = Object.entries(PHRASES).map(([key, p]) => [p, `~${key}`, chosen(`~${key}`).length]).filter(([, , n]) => n).map(([p, show, n]) => phrase(show, p.colour, p.say(n)));
-  const listed = parts.flatMap((part, i) => [i === 0 ? "" : i === parts.length - 1 ? " and " : ", ", part]);
   const others = rest ? phrase("rest", "other", plural(rest)) : null;
   fill($("sentence"), ...(!recent && !mails.length ? ["No recent mail yet."]
     : !mails.length ? [`You're all caught up on the last ${days} days.`]
     : !need.length ? ["Nothing needs you. ", others, " can wait."]
-    : ["You have ", ...listed, ".", ...(rest ? [" The other ", others, " can wait."] : [])]));
+    : ["You have ", ...listOut(parts), ...(rest ? [" The other ", others, " can wait."] : [])]));
   $("time").hidden = !need.length;
   fill($("minutes"), MINUTES.map((n) => el("button", { onclick: guarded(async () => {
     const { plan, mails: fresh } = await api(`home?account=${$("account").value}&minutes=${n}`);
@@ -307,7 +312,7 @@ async function showApplications(quiet = false) {
   $("apps-note").textContent = data.waiting ? `The AI is still reading ${plural(data.waiting)}, so more may be added.` : "";
   const parts = Object.entries(RESULTS).map(([key, say]) => [key, say, apps.all.filter((a) => a.status === key).length]).filter(([, , n]) => n)
     .map(([key, say, n]) => el("button", { class: `phrase r-${key}`, onclick: () => { apps.show = key; drawApplications(); } }, say(n)));
-  fill($("apps-sentence"), ...(apps.all.length ? [`You have ${plural(apps.all.length, "application")}: `, ...parts.flatMap((p, i) => [i === 0 ? "" : i === parts.length - 1 ? " and " : ", ", p]), "."]
+  fill($("apps-sentence"), ...(apps.all.length ? [`You have ${plural(apps.all.length, "application")}: `, ...listOut(parts)]
     : ["No applications found yet."]));
   if (!quiet || !apps.open) drawApplications();  // a background update must not close what you are reading
 }
